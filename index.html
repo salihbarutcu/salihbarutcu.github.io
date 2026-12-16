@@ -14,7 +14,7 @@
 <body>
 <main>
 
-<h1>Salih Barutçu | Product Portfolio</h1>
+<h1 id="top">Salih Barutçu | Product Portfolio</h1>
 <p>Hi, I'm Salih.</p>
 <p>I'm a 3rd-year Digital Game Design student at Istanbul Nişantaşı University, with a focus on mobile game product and a background in systems design and prototyping.</p>
 <p>I'm a game designer who realized that building mechanics is only half the puzzle if you can't keep the players around, which led me into the data and business side of gaming.</p>
@@ -23,10 +23,154 @@
 <h3>Selected Projects</h3>
 <hr style="margin:.4em 0 1em">
 <div class="gallery">
-<a class="card" href="cookie-cats.html"><div class="cover"><img src="img/cover-cookiecats.jpg" alt="Cookie Cats A/B Test Analysis"></div><div class="card-body"><div class="card-title">Cookie Cats A/B Test Analysis</div><div class="card-sum">90,189 players. Moving the first gate from Level 30 to 40 cut D7 retention by 0.82 pp (p = 0.0016); the loss sits in Medium/High-engagement players. Decision: keep Gate 30.</div><span class="tag blue">Data &amp; Experimentation</span></div></a>
-<a class="card" href="color-block-jam.html"><div class="cover"><img src="img/cover-colorblockjam.jpg" alt="Color Block Jam - Product Teardown"></div><div class="card-body"><div class="card-title">Color Block Jam - Product Teardown</div><div class="card-sum">Teardown of Color Block Jam's first 100 levels: mechanic layering, FTUE and Live Ops, plus 2 A/B test hypotheses I would run.</div><span class="tag orange">Product &amp; Monetization</span></div></a>
-<a class="card" href="video-games.html"><div class="cover"><img src="img/cover-videogames.jpg" alt="Video Games"></div><div class="card-body"><div class="card-title">Video Games</div><div class="card-sum">Built 3 playable prototypes in Unity and Unreal alongside GDD work, bridging game design and product thinking.</div><span class="tag purple">Game Design</span></div></a>
+<a class="card" href="#cookie-cats"><div class="cover"><img src="img/cover-cookiecats.jpg" alt="Cookie Cats A/B Test Analysis"></div><div class="card-body"><div class="card-title">Cookie Cats A/B Test Analysis</div><div class="card-sum">90,189 players. Moving the first gate from Level 30 to 40 cut D7 retention by 0.82 pp (p = 0.0016); the loss sits in Medium/High-engagement players. Decision: keep Gate 30.</div><span class="tag blue">Data &amp; Experimentation</span></div></a>
+<a class="card" href="#color-block-jam"><div class="cover"><img src="img/cover-colorblockjam.jpg" alt="Color Block Jam - Product Teardown"></div><div class="card-body"><div class="card-title">Color Block Jam - Product Teardown</div><div class="card-sum">Teardown of Color Block Jam's first 100 levels: mechanic layering, FTUE and Live Ops, plus 2 A/B test hypotheses I would run.</div><span class="tag orange">Product &amp; Monetization</span></div></a>
+<a class="card" href="#video-games"><div class="cover"><img src="img/cover-videogames.jpg" alt="Video Games"></div><div class="card-body"><div class="card-title">Video Games</div><div class="card-sum">Built 3 playable prototypes in Unity and Unreal alongside GDD work, bridging game design and product thinking.</div><span class="tag purple">Game Design</span></div></a>
 </div>
+<section class="project" id="cookie-cats"><h2 class="proj">Cookie Cats A/B Test Analysis</h2><div class="props"><span>Focus</span><span><span class="tag blue">Data &amp; Experimentation</span></span><span>Skills</span><span><span class="tag gray">A/B Test Analysis</span><span class="tag gray">Retention Analysis</span><span class="tag gray">Excel</span></span><span>Summary</span><span>90,189 players. Moving the first gate from Level 30 to 40 cut D7 retention by 0.82 pp (p = 0.0016); the loss sits in Medium/High-engagement players. Decision: keep Gate 30.</span></div>
+<section class="case" id="cookie-cats">
+<h3 style="margin-top:0">Cookie Cats A/B Test: Progression Gate Placement Analysis</h3>
+<p class="meta"><b>Dataset:</b> 90,189 Players, Kaggle (Control: Gate 30 vs. Variant: Gate 40) | <b>Focus:</b> Retention &amp; Pacing | <b>Tools:</b> Excel<br>
+Full calculations: <a href="https://drive.google.com/file/d/1G08qfwNVsgco7XmeRdwuKtWUYJDDulUz/view?usp=sharing">View Full Dataset &amp; Statistical Calculations (Excel)</a></p>
+
+<h3>1. Executive Summary &amp; Product Decision</h3>
+<p><b>Objective:</b> Evaluate the change in Day 1 (D1) and Day 7 (D7) retention rates across 90,189 players when moving the first progression gate in Cookie Cats from Gate 30 to Gate 40.</p>
+<p><b>Decision:</b> Keep the gate at Gate 30, as moving it to Gate 40 causes a statistically significant drop of 0.82 pp (-4.31% relative change) in D7 retention (p = 0.0016).</p>
+
+<h3>2. Problem Statement &amp; Hypotheses</h3>
+<p>In puzzle games, progression gates act as pacing breaks and monetization points. Moving the first gate from Level 30 to Level 40 gives new players a longer, uninterrupted onboarding experience, which could either boost player retention or accelerate content burn.</p>
+<p><b>Null Hypothesis:</b> Shifting the first progression gate from Level 30 to Level 40 produces no statistically significant difference in D1 retention, D7 retention, or game rounds played.</p>
+<p><b>Alternative Hypothesis:</b> Shifting the first progression gate from Level 30 to Level 40 produces a statistically significant change in D1 retention, D7 retention, or game rounds played.</p>
+
+<h3>3. Sample Balance, Skewness &amp; Outlier Methodology</h3>
+<p>Players were randomly split into "Gate 30" (44,700 players; 49.56%) and "Gate 40" (45,489 players; 50.44%) groups. An Interquartile Range (IQR) analysis identified approximately 11% outliers in both groups (5,062 in Gate 30; 5,115 in Gate 40), with one account exceeding 49,000 game rounds played. Heavy right-skewness pushed the average rounds played above 51, while median values remained at 16–17.</p>
+<div class="figs">
+<figure><img class="chart" src="img/fig1.png" alt="Bar chart: median rounds 17 (Gate 30) vs 16 (Gate 40); average rounds 52.46 vs 51.30"><figcaption><b>Chart 1 - Mean vs. Median Game Rounds:</b> Outliers inflate average (52.46 vs. 51.30), while medians remain stable at 17 vs. 16 rounds.</figcaption></figure>
+<figure><img class="chart" src="img/fig2.png" alt="Bar chart: D1 retention 44.82% vs 44.23%; D7 retention 19.02% vs 18.20% (Gate 30 vs Gate 40)"><figcaption><b>Chart 2 - Overall D1 &amp; D7 Retention:</b> D1 remains flat (44.82% vs. 44.23%), but D7 drops significantly from 19.02% to 18.20% under Gate 40.</figcaption></figure>
+</div>
+
+<h3>4. Core A/B Test Results &amp; Statistical Validation</h3>
+<table class=""><tr><th>Metric</th><th>Gate 30 (Control)</th><th>Gate 40 (Variant)</th><th>Diff / Lift</th><th>Chi-square <span style="white-space:nowrap">p-value</span></th><th>Significance (α = 0.05)</th></tr><tr><td data-label="Metric"><b>Sample Size</b></td><td data-label="Gate 30 (Control)">44,700 (49.56%)</td><td data-label="Gate 40 (Variant)">45,489 (50.44%)</td><td data-label="Diff / Lift">+789 players</td><td data-label="Chi-square p-value">-</td><td data-label="Significance (α = 0.05)">Balanced</td></tr><tr><td data-label="Metric"><b>D1 Retention</b></td><td data-label="Gate 30 (Control)">44.82% (20,034)</td><td data-label="Gate 40 (Variant)">44.23% (20,119)</td><td data-label="Diff / Lift">-0.59 pp (-1.32%)</td><td data-label="Chi-square p-value">0.0744</td><td data-label="Significance (α = 0.05)">Not Significant</td></tr><tr><td data-label="Metric"><b>D7 Retention</b></td><td data-label="Gate 30 (Control)">19.02% (8,502)</td><td data-label="Gate 40 (Variant)">18.20% (8,279)</td><td data-label="Diff / Lift">-0.82 pp (-4.31%)</td><td data-label="Chi-square p-value">0.0016</td><td data-label="Significance (α = 0.05)"><b>Significant Drop</b></td></tr></table>
+<p><b>Takeaway:</b> Most players play 25 or fewer rounds on Day 1 and do not reach Level 30 within their first 24 hours, which explains why D1 retention remains unaffected (p = 0.0744). By Day 7, players likely reach the Level 30–40 range, and at this stage, moving the gate from Level 30 to Level 40 harms retention (p = 0.0016).</p>
+
+<h3>5. Behavioral Cohort Segmentation</h3>
+<p>To identify which player groups drove the D7 retention drop, players were segmented into engagement tiers based on total game rounds played. Because total rounds is itself an outcome of the experiment, segment-level D7 differences should be read as directional.</p>
+<table class="small"><tr><th>Engagement Tier</th><th>Rounds Played</th><th>Gate 30 Users</th><th>Gate 40 Users</th><th>Gate 30 D1</th><th>Gate 40 D1</th><th>Gate 30 D7</th><th>Gate 40 D7</th></tr><tr><td data-label="Engagement Tier">Very Low</td><td data-label="Rounds Played">0–10 rounds</td><td data-label="Gate 30 Users">17,673</td><td data-label="Gate 40 Users">18,316</td><td data-label="Gate 30 D1">11%</td><td data-label="Gate 40 D1">11%</td><td data-label="Gate 30 D7">2%</td><td data-label="Gate 40 D7">2%</td></tr><tr><td data-label="Engagement Tier">Low</td><td data-label="Rounds Played">11–25 rounds</td><td data-label="Gate 30 Users">9,012</td><td data-label="Gate 40 Users">9,232</td><td data-label="Gate 30 D1">43%</td><td data-label="Gate 40 D1">42%</td><td data-label="Gate 30 D7">8%</td><td data-label="Gate 40 D7">7%</td></tr><tr><td data-label="Engagement Tier">Medium</td><td data-label="Rounds Played">26–50 rounds</td><td data-label="Gate 30 Users">6,879</td><td data-label="Gate 40 Users">6,265</td><td data-label="Gate 30 D1">66%</td><td data-label="Gate 40 D1">67%</td><td data-label="Gate 30 D7">18%</td><td data-label="Gate 40 D7">16%</td></tr><tr><td data-label="Engagement Tier">High</td><td data-label="Rounds Played">51–100 rounds</td><td data-label="Gate 30 Users">5,041</td><td data-label="Gate 40 Users">5,386</td><td data-label="Gate 30 D1">81%</td><td data-label="Gate 40 D1">80%</td><td data-label="Gate 30 D7">38%</td><td data-label="Gate 40 D7">33%</td></tr><tr><td data-label="Engagement Tier">Very High</td><td data-label="Rounds Played">101–200 rounds</td><td data-label="Gate 30 Users">3,490</td><td data-label="Gate 40 Users">3,672</td><td data-label="Gate 30 D1">88%</td><td data-label="Gate 40 D1">87%</td><td data-label="Gate 30 D7">61%</td><td data-label="Gate 40 D7">61%</td></tr><tr><td data-label="Engagement Tier">Extreme</td><td data-label="Rounds Played">200+ rounds</td><td data-label="Gate 30 Users">2,605</td><td data-label="Gate 40 Users">2,618</td><td data-label="Gate 30 D1">94%</td><td data-label="Gate 40 D1">93%</td><td data-label="Gate 30 D7">85%</td><td data-label="Gate 40 D7">85%</td></tr></table>
+<div class="figs">
+<figure><img class="chart" src="img/fig3.png" alt="Bar chart: player volume by engagement tier for Gate 30 and Gate 40"><figcaption><b>Chart 3 - Player Volume by Engagement Tier:</b> 60% of installs churn at ≤25 rounds before reaching either gate; sample distribution remains balanced across variants.</figcaption></figure>
+<figure><img class="chart" src="img/fig4.png" alt="Line chart: D1 and D7 retention by engagement tier for Gate 30 and Gate 40"><figcaption><b>Chart 4 - Retention Curve by Segment:</b> D7 loss concentrates in Medium (18% vs. 16%) and High (38% vs. 33%) tiers where players hit the Level 30–40 window.</figcaption></figure>
+</div>
+
+<h3>6. Game Design Interpretation &amp; Product Roadmap</h3>
+<p><b>Why Gate 30 Performed Better:</b> Continuous play gradually diminishes enjoyment due to hedonic adaptation (a hypothesis not tested in this analysis). Introducing a forced break at Level 30 interrupts player fatigue while excitement is still high, strengthening motivation to return in subsequent days. Moving the gate to Level 40 causes players to burn through their initial excitement during longer early sessions, which increases D7 churn among mid-to-high engagement cohorts.</p>
+<p><b>Next Test 1 - Early Funnel Onboarding (Rounds 1–25):</b> Because 60% of players churn in Very Low and Low tiers before Level 30, prioritize early level pacing and tutorial clarity to lift D1 conversion.</p>
+<p><b>Next Test 2 - Gate Pacing Lower Bound (Gate 20 vs. Gate 30):</b> Since Gate 30 outperformed Gate 40, test moving the first forced break earlier to Level 20 to evaluate whether an earlier pause captures at-risk players before fatigue sets in, or triggers premature churn due to insufficient core-loop attachment.</p>
+<p><b>Next Test 3 - Gate Milestone Rewards (Level 30+):</b> Transform gates from passive waiting points into high-value progression milestones, and provide a power-up upon passing through a gate; test whether this positive anticipation increases post-gate session returns and D7 retention.</p>
+
+<h3>7. Limitations</h3>
+<ul>
+<li><b>No revenue data.</b> The gate is also a monetization point, so this analysis can't show whether Gate 40 earns more. With revenue data, I would compare purchase rate at the gate and ARPU, then weigh them against the 0.82 pp D7 loss.</li>
+<li><b>Tier results are directional.</b> Engagement tiers are built from total rounds played, which the test itself affects.</li>
+<li><b>Only D1 and D7.</b> Retention is only recorded for these two days, so the effect after the first week can't be measured.</li>
+<li><b>Public dataset.</b> I analyzed existing results; I didn't design or run the test.</li>
+</ul>
+</section>
+<p class="totop"><a href="#top">↑ Back to top</a></p></section><section class="project" id="color-block-jam"><h2 class="proj">Color Block Jam - Product Teardown</h2><div class="props"><span>Focus</span><span><span class="tag orange">Product &amp; Monetization</span></span><span>Skills</span><span><span class="tag gray">Product Sense</span><span class="tag gray">Monetization</span></span><span>Summary</span><span>Teardown of Color Block Jam's first 100 levels: mechanic layering, FTUE and Live Ops, plus 2 A/B test hypotheses I would run.</span></div>
+<section class="case" id="color-block-jam">
+<h3 style="margin-top:0">Color Block Jam - Product Teardown</h3>
+<p class="meta"><b>Analysis of the first 100 levels</b> · Played on Dec 4, 2026 · Version 15.1.1 · Android</p>
+
+<h3>1. Executive Summary</h3>
+<ul>
+<li><b>Game identity:</b> Color Block Jam (Rollic Games) is a time-pressured spatial puzzle game where the player slides colored blocks into matching colored gates to clear the board.</li>
+<li><b>Core thesis:</b> The game layers 9 different obstacle and block mechanics to create high cognitive satisfaction. At the same time, a flat reward economy (a fixed 40 coins per level) and fear of losing a win streak (loss aversion) drive the player into a strong soft-currency and booster spending loop.</li>
+<li><b>Likely engagement driver:</b> It does not rely on the core puzzle loop alone. It sits on a dense Live Ops (events) ecosystem that keeps the player constantly tracking competition and rewards.</li>
+</ul>
+<div class="shots"><figure class="shot"><img src="img/lvl15.jpg" alt="Level 15: an early board with layered blocks and three unlocked boosters" style="height:64mm"><figcaption>Level 15: an early board with layered blocks and three unlocked boosters</figcaption></figure></div>
+
+<h3>2. Core Loop &amp; Mechanic Layering</h3>
+<p><b>Core loop:</b> Analyze the board &gt; Slide blocks toward colored gates &gt; Clear obstacles &gt; Clear the board before time runs out &gt; Earn rewards and make event progress.</p>
+<p><b>Mechanic layering:</b> Difficulty increases not just by adding more colors, but by layering mechanics on top of each other in a specific order. Each mechanic forces the player to plan their move order better and manage board space more carefully:</p>
+<ul>
+<li><b>Ice Door &amp; Ice Block:</b> Once a set number of blocks are cleared from the board, the ice layer breaks and the door or block becomes active.</li>
+<li><b>Layer Block:</b> Holds two nested colors. The outer layer has to exit through its matching gate first before the inner layer can go through its own.</li>
+<li><b>Crate &amp; Elevator:</b> A Crate opens when surrounding or linked blocks are cleared, revealing hidden blocks underneath. An Elevator brings new blocks onto the board from below once all the blocks on top of it are cleared.</li>
+<li><b>Arrow Block &amp; Chained:</b> An Arrow Block can only move in the direction of its arrow. The Chained mechanic links blocks of different colors together, forcing them to move as a single piece.</li>
+<li><b>Ropes Block:</b> To cut the ropes, scissors blocks of the same color must be cleared from the board first. A single block can carry ropes of multiple colors, turning the solution into a multi-step dependency chain.</li>
+<li><b>Star Block:</b> Star Blocks can only exit through star doors, whereas normal blocks can use both normal and star doors as long as the colors match. This asymmetry turns traffic on the board into a strategic bottleneck.</li>
+</ul>
+<p><b>Mechanic density and bottlenecks:</b> In later stages (Hard levels), elements like Ice Doors, Star Blocks and Star Doors, horizontally restricted Arrow Blocks, and a double Elevator all come together on the same board. Only 2 free movement spaces remain across the entire board. A single wrong move can lock the board, which directly triggers booster usage. Since I used up my supply in earlier levels, 3 out of the 4 boosters are already gone.</p>
+
+<div class="shots"><figure class="shot"><img src="img/collage.jpg" alt="Mechanic unlock screens across the first 100 levels" style="height:88mm"><figcaption>Mechanic unlock screens across the first 100 levels</figcaption></figure><figure class="shot"><img src="img/lvl104.jpg" alt="Level 104: a Hard level that stacks several mechanics on one board" style="height:88mm"><figcaption>Level 104: a Hard level that stacks several mechanics on one board</figcaption></figure></div>
+
+<h3>3. FTUE &amp; Pacing (Level 1–30 Funnel)</h3>
+<ul>
+<li><b>Gameplay focus (Levels 1–14):</b> The player is left alone with the core loop and basic controls, without being interrupted by the main menu or events.</li>
+<li><b>In-game boosters (Levels 6–16):</b> The player is not overwhelmed with too much information or too many options in the first session. Every 2–4 levels, a new crisis-solving tool is introduced: Freeze Timer at Level 6 (freezes time for 10 seconds), Rocket at Level 8 (clears a single block), Hammer at Level 12 (breaks a block or removes an ice layer), and Color Vacuum at Level 16 (removes all blocks of a selected color).</li>
+<li><b>Pre-level boosters and forced trial (Levels 19–22):</b> Right after the four in-game boosters are introduced, the player is made to use Time Increaser (+5 seconds) for free at Level 19, which aims to build a habit. The second pre-level booster, Rocket, unlocks at Level 22.</li>
+<li><b>Long-term retention hook:</b> The 0/3 win-streak module at the top of the pre-level screen is shown locked with an "Unlock Level 70" label from Level 19 onward. This gives the player a medium-to-long-term goal to work toward.</li>
+<li><b>Meta and event unlocks (Levels 15 and 30):</b> The home screen unlocks at Level 15, and all events and Live Ops modules go live at Level 30. Presenting content gradually like this reduces early-stage (D0/D1) churn risk.</li>
+</ul>
+<div class="shots"><figure class="shot"><img src="img/lvl19.jpg" alt="Level 19: forced free Time Increaser trial; the win-streak module stays locked until Level 70" style="height:64mm"><figcaption>Level 19: forced free Time Increaser trial; the win-streak module stays locked until Level 70</figcaption></figure></div>
+
+<h3>4. Economy &amp; Monetization</h3>
+<ul>
+<li><b>Base economy and Live Ops:</b> Even though level difficulty changes (Normal, Hard, Very Hard), the base end-of-level reward stays fixed at 40 coins, while continuing after a failure costs 900 coins. Players build their coin reserves through Live Ops events like Cloud Rise (3,000-coin grand prize) rather than base level payouts. However, since those big event rewards require win streaks, the 900-coin continue acts as a sink that quickly drains the coins earned from events. Difficulty is rewarded through events rather than coins: in Star Dash, a Hard level gives 300 stars versus 100 for a Normal level.</li>
+<li><b>Rewarded video restriction and booster push:</b> Across the first 100 levels, a "watch an ad to continue" option is never offered upon failure. Instead, the player is directed straight to in-game boosters, the 900-coin continue offer, or real-money packs. Rewarded videos are generally placed at the end of a level to double the base payout (X2 Coins: 80).</li>
+<li><b>Psychological triggers and fail-screen design:</b>
+  <ul>
+  <li><b>Multi-layered loss aversion:</b> When time runs out, the "Out of Time!" screen puts more than just a heart or a win streak at risk. It also threatens active Live Ops progress (such as losing 300 stars in Star Dash). This psychological pressure pushes the player straight toward the 900-coin Continue button.</li>
+  <li><b>Near-miss effect:</b> At Level 44, time runs out just as the player is about to clear the board. The "Hold to see the board" feature at the bottom of the fail screen lets the player take one last look at the board, reinforcing the feeling of "I only had one move left, I can finish it right now" and triggering the 900-coin spend.</li>
+  <li><b>Direct IAP funnel from the fail screen (Block Pass integration):</b> The Block Pass / Bronze Pass promo card placed right below the 900-coin offer (offering "Increase Heart limit!" and "Continue Level for Free") aims to convert the player's highest-friction moment directly into a real-money purchase.</li>
+  </ul>
+</li>
+</ul>
+<div class="shots"><figure class="shot"><img src="img/boosters.jpg" alt="In-game booster unlock screens" style="height:72mm"><figcaption>In-game booster unlock screens</figcaption></figure><figure class="shot"><img src="img/complete.jpg" alt="Level complete: 40 coins, or 80 with a rewarded video" style="height:72mm"><figcaption>Level complete: 40 coins, or 80 with a rewarded video</figcaption></figure><figure class="shot"><img src="img/outoftime.jpg" alt="Fail screen: 900-coin continue, Star Dash loss and Block Pass offer" style="height:72mm"><figcaption>Fail screen: 900-coin continue, Star Dash loss and Block Pass offer</figcaption></figure></div>
+
+<h3>5. Retention &amp; Live Ops Ecosystem</h3>
+<p>The strongest muscle that keeps the game from becoming repetitive is a parallel event and meta structure that speaks to different player motivations:</p>
+<table class="small liveops"><tr><th>System / Event</th><th>Mechanic &amp; Design</th><th>Targeted Player Motivation</th></tr><tr><td data-label="System / Event"><b>Daily Quest</b></td><td data-label="Mechanic &amp; Design">The 5 tasks do not open at once. One unlocks when the previous one is finished (Complete Daily Task #1–4). The tokens earned also fill the Weekly Prize bar below.</td><td data-label="Targeted Player Motivation">Session length and weekly commitment: extend play time within a single session and tie it to the big weekly prize.</td></tr><tr><td data-label="System / Event"><b>Cloud Rise</b></td><td data-label="Mechanic &amp; Design">A 24-hour, high-tension event with 3 stages (Stage 1–3). A single loss eliminates the player, and the reward is a 3,000-coin grand prize.</td><td data-label="Targeted Player Motivation">Loss aversion: force booster and coin spending to avoid losing the big prize and the streak.</td></tr><tr><td data-label="System / Event"><b>Block Heist &amp; Star Dash</b></td><td data-label="Mechanic &amp; Design">Block Heist's multiplier grows from x1 up to x100 as levels are cleared back to back, giving tiered rewards. Star Dash creates ranking competition with a race.</td><td data-label="Targeted Player Motivation">Competition and momentum: the instinct to play fast and not break the win-streak multiplier.</td></tr><tr><td data-label="System / Event"><b>New Duel (1v1)</b></td><td data-label="Mechanic &amp; Design">A one-on-one speed race built on collecting a set number of colored blocks (Collect 90 blocks). A 0/10 Win Streak bar at the bottom gives chests on the 3rd, 6th and 10th win.</td><td data-label="Targeted Player Motivation">Urgency and a secondary streak: combine instant PvP competition with a long-term win streak.</td></tr><tr><td data-label="System / Event"><b>Gem Rush</b></td><td data-label="Mechanic &amp; Design">A staged race in which 5 players try to grab a share of a common pool of 1,000 gems in real time. The collected gems are spent in the in-event Store.</td><td data-label="Targeted Player Motivation">Scarcity and competition: pressure to clear levels faster than rivals before the limited pool runs out.</td></tr><tr><td data-label="System / Event"><b>Block Arcade</b></td><td data-label="Mechanic &amp; Design">A 3x3 mystery prize machine with 1 free spin per day. It is supported by login-streak bonuses on Day 3, Day 5 and Day 7.</td><td data-label="Targeted Player Motivation">D7 retention: raise 7th-day retention by building a daily login habit loop.</td></tr><tr><td data-label="System / Event"><b>Block Pass &amp; Colorful Bounty</b></td><td data-label="Mechanic &amp; Design">A season ticket of about 28 days. Free and paid (Activate) tracks offer item-count rewards (x1, x3) and timed rewards (15M, 30M unlimited boosters).</td><td data-label="Targeted Player Motivation">IAP conversion and session lock-in: break the payment barrier with small spends, and keep the player in the game with timed rewards.</td></tr></table>
+<div class="shots"><figure class="shot"><img src="img/daily.jpg" alt="Daily Quest: tasks unlock one by one and fill the Weekly Prize bar" style="height:88mm"><figcaption>Daily Quest: tasks unlock one by one and fill the Weekly Prize bar</figcaption></figure><figure class="shot"><img src="img/cloud.jpg" alt="Cloud Rise: a 24-hour event with a 3,000-coin grand prize" style="height:88mm"><figcaption>Cloud Rise: a 24-hour event with a 3,000-coin grand prize</figcaption></figure></div>
+
+<h3>6. Actionable Recommendations &amp; A/B Test Hypotheses</h3>
+<p>If I were on the Color Block Jam product team, these are the 2 concrete hypotheses I would test with telemetry data:</p>
+<div class="hyp">
+<h4>1. Rewarded-video continue for players who can't afford one</h4>
+<ul>
+<li><b>Observation:</b> In the first 100 levels, a failed level never offers "watch an ad to continue." The only options are the 900-coin continue, boosters or real-money packs. Levels pay 40 coins, so a player with fewer than 900 coins has no free way to continue and loses their win streak and event progress. I verified this by spending my coins down to 600: below the 900-coin continue price, the fail screen still offered no ad option.</li>
+<li><b>Hypothesis:</b> Offering one rewarded-video continue per day, only to players with fewer than 900 coins, will bring more players back after a fail and add ad revenue, without hurting coin or IAP sales, because these players can't buy the 900-coin continue anyway.</li>
+</ul>
+<table class="kv"><tr><th>Field</th><th>Detail</th></tr><tr><td data-label="Field">Target players</td><td data-label="Detail">Players with fewer than 900 coins at the fail screen</td></tr><tr><td data-label="Field">Primary metric</td><td data-label="Detail">Next-day return rate after a failed level</td></tr><tr><td data-label="Field">Secondary metrics</td><td data-label="Detail">Rewarded ad views per DAU, win-streak continuation rate</td></tr><tr><td data-label="Field">Guardrails</td><td data-label="Detail">IAP conversion (Block Pass, coin packs), ARPDAU, 900-coin continue purchases</td></tr><tr><td data-label="Field">Main risk</td><td data-label="Detail">Players learn they can continue for free and stop saving coins or buying packs</td></tr><tr><td data-label="Field">Decision rule</td><td data-label="Detail">Ship if next-day return rate rises and IAP conversion and ARPDAU don't drop</td></tr></table>
+</div>
+<div class="hyp">
+<h4>2. Moving the ad task to the end of Daily Quests</h4>
+<ul>
+<li><b>Observation:</b> Daily Quests unlock strictly one by one, and the chain includes a "Watch an ad" task. Because the queue is sequential, players who do not want to watch ads get stuck as soon as that task appears, which blocks their remaining daily tasks and Weekly Prize progress.</li>
+<li><b>Hypothesis:</b> Moving the "Watch an ad" task from 3rd place to the end of the chain will make more players watch it: once they are one step away from filling the Weekly Prize bar, the "I have already come this far" mindset kicks in. Even players who still skip the ad will complete 4 tasks instead of 2, which lengthens their sessions.</li>
+</ul>
+<table class="kv"><tr><th>Field</th><th>Detail</th></tr><tr><td data-label="Field">Target players</td><td data-label="Detail">Players who have Daily Quests unlocked</td></tr><tr><td data-label="Field">Primary metric</td><td data-label="Detail">Share of Daily Quest players who watch the ad</td></tr><tr><td data-label="Field">Secondary metrics</td><td data-label="Detail">Average session length, average Daily Quests completed per player, Weekly Prize claim rate</td></tr><tr><td data-label="Field">Guardrails</td><td data-label="Detail">Ad revenue per DAU, D7 retention</td></tr><tr><td data-label="Field">Main risk</td><td data-label="Detail">Players who now watch the ad at task 3 may end their session before reaching task 5, so some ad views could be lost</td></tr><tr><td data-label="Field">Decision rule</td><td data-label="Detail">Ship if the ad watch rate rises. If it stays flat, ship only if session length rises and ad revenue per DAU doesn't drop</td></tr></table>
+</div>
+</section>
+<p class="totop"><a href="#top">↑ Back to top</a></p></section><section class="project" id="video-games">
+<h2 class="proj">Video Games</h2>
+<div class="props"><span>Focus</span><span><span class="tag purple">Game Design</span></span><span>Skills</span><span><span class="tag gray">Systems Design</span><span class="tag gray">Prototyping</span></span><span>Summary</span><span>Built 3 playable prototypes in Unity and Unreal alongside GDD work, bridging game design and product thinking.</span></div>
+<p>As a Digital Game Design student, I've built playable prototypes in Unity and Unreal Engine and written GDDs. Having this background makes it much easier to work with designers and developers. I can read a GDD, think through pacing and progression, and actually prototype an idea instead of just talking about it.</p>
+<div class="callout">All playable builds: <a href="https://salih-barutcu.itch.io">itch.io</a></div>
+<h3>Playable Prototypes</h3>
+<div class="game"><div><img src="img/game-donquijote.jpg" alt="Don Quijote: The Adventure screenshot"></div><div><h4>Don Quijote: The Adventure</h4><p class="subtitle">2D PC game · Duo project</p><ul><li>Structured narrative-focused gameplay loops, translating story scenes into distinct minigames.</li><li>Balanced level progression and integrated quick-time events (QTE) to keep session pacing dynamic across minigames.</li></ul><p><a href="https://salih-barutcu.itch.io/don-quijotte-the-adventure">itch.io</a></p></div></div>
+<hr>
+<div class="game"><div><img src="img/game-survive.jpg" alt="Survive in Space screenshot"></div><div><h4>Survive in Space</h4><p class="subtitle">2D mobile endless runner · Solo project</p><ul><li>Designed and prototyped the core loop for mobile: intuitive touch controls and quick session restarts for short-session replayability.</li><li>Tuned obstacle frequency and difficulty scaling through iterative playtesting to balance risk-reward pacing.</li></ul><p><a href="https://salih-barutcu.itch.io/survive-in-space">itch.io</a></p></div></div>
+<hr>
+<div class="game"><div><img src="img/game-basement.jpg" alt="Escape From The Basement screenshot"></div><div><h4>Escape From The Basement</h4><p class="subtitle">3D horror puzzle game · Student team project</p><ul><li>Co-authored the GDD, defining product vision, puzzle mechanics and core game flow.</li><li>Designed environmental interaction rules and event triggers to build atmospheric pacing and support player progression.</li></ul><p><a href="https://salih-barutcu.itch.io/escape-from-the-basement">itch.io</a></p></div></div>
+<hr>
+<h3>Achievements</h3>
+<p><b>JAMLET Game Jam - 1st place</b> with "Kırık Yansımalar" (5-person team, Nişantaşı University Digital Game Design Club, May 16–18). <a href="https://lnkd.in/p/eyqMkjA8">LinkedIn post</a></p>
+<hr>
+<h3>Tools</h3>
+<p>Unity (C#) · Unreal Engine (Blueprints) · Godot · GitHub · Arcweave · Trello · Notion</p>
+<h3>How This Shapes My Product Work</h3>
+<p>Thinking about pacing while designing games, like when to give a reward, when to slow the player down, or how long a session should feel, helps a lot when looking at player data. Instead of just seeing numbers on a chart, I look at what is actually happening in the gameplay loop that makes players stay or quit.</p>
+<p class="totop"><a href="#top">↑ Back to top</a></p></section>
 
 <footer>Salih Barutçu · <a href="mailto:salihbar53@gmail.com">salihbar53@gmail.com</a> · <a href="https://www.linkedin.com/in/salih-barutcu-3a7670304/">LinkedIn</a> · <a href="https://salih-barutcu.itch.io">itch.io</a></footer>
 </main>
