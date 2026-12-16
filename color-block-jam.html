@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Color Block Jam - Product Teardown | Salih Barutçu</title>
+<meta name="description" content="Teardown of Color Block Jam&#x27;s first 100 levels: mechanic layering, FTUE and Live Ops, plus 2 A/B test hypotheses I would run.">
+<meta name="author" content="Salih Barutçu">
+<meta property="og:title" content="Color Block Jam - Product Teardown | Salih Barutçu">
+<meta property="og:description" content="Teardown of Color Block Jam&#x27;s first 100 levels: mechanic layering, FTUE and Live Ops, plus 2 A/B test hypotheses I would run.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<a class="back" href="index.html">← Salih Barutçu | Product Portfolio</a><h1>Color Block Jam - Product Teardown</h1><div class="props"><span>Focus</span><span><span class="tag orange">Product &amp; Monetization</span></span><span>Skills</span><span><span class="tag gray">Product Sense</span><span class="tag gray">Monetization</span></span><span>Summary</span><span>Teardown of Color Block Jam's first 100 levels: mechanic layering, FTUE and Live Ops, plus 2 A/B test hypotheses I would run.</span></div>
+<section class="case" id="color-block-jam">
+<h2 style="margin-top:0">Color Block Jam - Product Teardown</h2>
+<p class="meta"><b>Analysis of the first 100 levels</b> · Played on Dec 4, 2026 · Version 15.1.1 · Android</p>
+
+<h2>1. Executive Summary</h2>
+<ul>
+<li><b>Game identity:</b> Color Block Jam (Rollic Games) is a time-pressured spatial puzzle game where the player slides colored blocks into matching colored gates to clear the board.</li>
+<li><b>Core thesis:</b> The game layers 9 different obstacle and block mechanics to create high cognitive satisfaction. At the same time, a flat reward economy (a fixed 40 coins per level) and fear of losing a win streak (loss aversion) drive the player into a strong soft-currency and booster spending loop.</li>
+<li><b>Likely engagement driver:</b> It does not rely on the core puzzle loop alone. It sits on a dense Live Ops (events) ecosystem that keeps the player constantly tracking competition and rewards.</li>
+</ul>
+<div class="shots"><figure class="shot"><img src="img/lvl15.jpg" alt="Level 15: an early board with layered blocks and three unlocked boosters" style="height:64mm"><figcaption>Level 15: an early board with layered blocks and three unlocked boosters</figcaption></figure></div>
+
+<h2>2. Core Loop &amp; Mechanic Layering</h2>
+<p><b>Core loop:</b> Analyze the board &gt; Slide blocks toward colored gates &gt; Clear obstacles &gt; Clear the board before time runs out &gt; Earn rewards and make event progress.</p>
+<p><b>Mechanic layering:</b> Difficulty increases not just by adding more colors, but by layering mechanics on top of each other in a specific order. Each mechanic forces the player to plan their move order better and manage board space more carefully:</p>
+<ul>
+<li><b>Ice Door &amp; Ice Block:</b> Once a set number of blocks are cleared from the board, the ice layer breaks and the door or block becomes active.</li>
+<li><b>Layer Block:</b> Holds two nested colors. The outer layer has to exit through its matching gate first before the inner layer can go through its own.</li>
+<li><b>Crate &amp; Elevator:</b> A Crate opens when surrounding or linked blocks are cleared, revealing hidden blocks underneath. An Elevator brings new blocks onto the board from below once all the blocks on top of it are cleared.</li>
+<li><b>Arrow Block &amp; Chained:</b> An Arrow Block can only move in the direction of its arrow. The Chained mechanic links blocks of different colors together, forcing them to move as a single piece.</li>
+<li><b>Ropes Block:</b> To cut the ropes, scissors blocks of the same color must be cleared from the board first. A single block can carry ropes of multiple colors, turning the solution into a multi-step dependency chain.</li>
+<li><b>Star Block:</b> Star Blocks can only exit through star doors, whereas normal blocks can use both normal and star doors as long as the colors match. This asymmetry turns traffic on the board into a strategic bottleneck.</li>
+</ul>
+<p><b>Mechanic density and bottlenecks:</b> In later stages (Hard levels), elements like Ice Doors, Star Blocks and Star Doors, horizontally restricted Arrow Blocks, and a double Elevator all come together on the same board. Only 2 free movement spaces remain across the entire board. A single wrong move can lock the board, which directly triggers booster usage. Since I used up my supply in earlier levels, 3 out of the 4 boosters are already gone.</p>
+
+<div class="shots"><figure class="shot"><img src="img/collage.jpg" alt="Mechanic unlock screens across the first 100 levels" style="height:88mm"><figcaption>Mechanic unlock screens across the first 100 levels</figcaption></figure><figure class="shot"><img src="img/lvl104.jpg" alt="Level 104: a Hard level that stacks several mechanics on one board" style="height:88mm"><figcaption>Level 104: a Hard level that stacks several mechanics on one board</figcaption></figure></div>
+
+<h2>3. FTUE &amp; Pacing (Level 1–30 Funnel)</h2>
+<ul>
+<li><b>Gameplay focus (Levels 1–14):</b> The player is left alone with the core loop and basic controls, without being interrupted by the main menu or events.</li>
+<li><b>In-game boosters (Levels 6–16):</b> The player is not overwhelmed with too much information or too many options in the first session. Every 2–4 levels, a new crisis-solving tool is introduced: Freeze Timer at Level 6 (freezes time for 10 seconds), Rocket at Level 8 (clears a single block), Hammer at Level 12 (breaks a block or removes an ice layer), and Color Vacuum at Level 16 (removes all blocks of a selected color).</li>
+<li><b>Pre-level boosters and forced trial (Levels 19–22):</b> Right after the four in-game boosters are introduced, the player is made to use Time Increaser (+5 seconds) for free at Level 19, which aims to build a habit. The second pre-level booster, Rocket, unlocks at Level 22.</li>
+<li><b>Long-term retention hook:</b> The 0/3 win-streak module at the top of the pre-level screen is shown locked with an "Unlock Level 70" label from Level 19 onward. This gives the player a medium-to-long-term goal to work toward.</li>
+<li><b>Meta and event unlocks (Levels 15 and 30):</b> The home screen unlocks at Level 15, and all events and Live Ops modules go live at Level 30. Presenting content gradually like this reduces early-stage (D0/D1) churn risk.</li>
+</ul>
+<div class="shots"><figure class="shot"><img src="img/lvl19.jpg" alt="Level 19: forced free Time Increaser trial; the win-streak module stays locked until Level 70" style="height:64mm"><figcaption>Level 19: forced free Time Increaser trial; the win-streak module stays locked until Level 70</figcaption></figure></div>
+
+<h2>4. Economy &amp; Monetization</h2>
+<ul>
+<li><b>Base economy and Live Ops:</b> Even though level difficulty changes (Normal, Hard, Very Hard), the base end-of-level reward stays fixed at 40 coins, while continuing after a failure costs 900 coins. Players build their coin reserves through Live Ops events like Cloud Rise (3,000-coin grand prize) rather than base level payouts. However, since those big event rewards require win streaks, the 900-coin continue acts as a sink that quickly drains the coins earned from events. Difficulty is rewarded through events rather than coins: in Star Dash, a Hard level gives 300 stars versus 100 for a Normal level.</li>
+<li><b>Rewarded video restriction and booster push:</b> Across the first 100 levels, a "watch an ad to continue" option is never offered upon failure. Instead, the player is directed straight to in-game boosters, the 900-coin continue offer, or real-money packs. Rewarded videos are generally placed at the end of a level to double the base payout (X2 Coins: 80).</li>
+<li><b>Psychological triggers and fail-screen design:</b>
+  <ul>
+  <li><b>Multi-layered loss aversion:</b> When time runs out, the "Out of Time!" screen puts more than just a heart or a win streak at risk. It also threatens active Live Ops progress (such as losing 300 stars in Star Dash). This psychological pressure pushes the player straight toward the 900-coin Continue button.</li>
+  <li><b>Near-miss effect:</b> At Level 44, time runs out just as the player is about to clear the board. The "Hold to see the board" feature at the bottom of the fail screen lets the player take one last look at the board, reinforcing the feeling of "I only had one move left, I can finish it right now" and triggering the 900-coin spend.</li>
+  <li><b>Direct IAP funnel from the fail screen (Block Pass integration):</b> The Block Pass / Bronze Pass promo card placed right below the 900-coin offer (offering "Increase Heart limit!" and "Continue Level for Free") aims to convert the player's highest-friction moment directly into a real-money purchase.</li>
+  </ul>
+</li>
+</ul>
+<div class="shots"><figure class="shot"><img src="img/boosters.jpg" alt="In-game booster unlock screens" style="height:72mm"><figcaption>In-game booster unlock screens</figcaption></figure><figure class="shot"><img src="img/complete.jpg" alt="Level complete: 40 coins, or 80 with a rewarded video" style="height:72mm"><figcaption>Level complete: 40 coins, or 80 with a rewarded video</figcaption></figure><figure class="shot"><img src="img/outoftime.jpg" alt="Fail screen: 900-coin continue, Star Dash loss and Block Pass offer" style="height:72mm"><figcaption>Fail screen: 900-coin continue, Star Dash loss and Block Pass offer</figcaption></figure></div>
+
+<h2>5. Retention &amp; Live Ops Ecosystem</h2>
+<p>The strongest muscle that keeps the game from becoming repetitive is a parallel event and meta structure that speaks to different player motivations:</p>
+<table class="small liveops"><tr><th>System / Event</th><th>Mechanic &amp; Design</th><th>Targeted Player Motivation</th></tr><tr><td><b>Daily Quest</b></td><td>The 5 tasks do not open at once. One unlocks when the previous one is finished (Complete Daily Task #1–4). The tokens earned also fill the Weekly Prize bar below.</td><td>Session length and weekly commitment: extend play time within a single session and tie it to the big weekly prize.</td></tr><tr><td><b>Cloud Rise</b></td><td>A 24-hour, high-tension event with 3 stages (Stage 1–3). A single loss eliminates the player, and the reward is a 3,000-coin grand prize.</td><td>Loss aversion: force booster and coin spending to avoid losing the big prize and the streak.</td></tr><tr><td><b>Block Heist &amp; Star Dash</b></td><td>Block Heist's multiplier grows from x1 up to x100 as levels are cleared back to back, giving tiered rewards. Star Dash creates ranking competition with a race.</td><td>Competition and momentum: the instinct to play fast and not break the win-streak multiplier.</td></tr><tr><td><b>New Duel (1v1)</b></td><td>A one-on-one speed race built on collecting a set number of colored blocks (Collect 90 blocks). A 0/10 Win Streak bar at the bottom gives chests on the 3rd, 6th and 10th win.</td><td>Urgency and a secondary streak: combine instant PvP competition with a long-term win streak.</td></tr><tr><td><b>Gem Rush</b></td><td>A staged race in which 5 players try to grab a share of a common pool of 1,000 gems in real time. The collected gems are spent in the in-event Store.</td><td>Scarcity and competition: pressure to clear levels faster than rivals before the limited pool runs out.</td></tr><tr><td><b>Block Arcade</b></td><td>A 3x3 mystery prize machine with 1 free spin per day. It is supported by login-streak bonuses on Day 3, Day 5 and Day 7.</td><td>D7 retention: raise 7th-day retention by building a daily login habit loop.</td></tr><tr><td><b>Block Pass &amp; Colorful Bounty</b></td><td>A season ticket of about 28 days. Free and paid (Activate) tracks offer item-count rewards (x1, x3) and timed rewards (15M, 30M unlimited boosters).</td><td>IAP conversion and session lock-in: break the payment barrier with small spends, and keep the player in the game with timed rewards.</td></tr></table>
+<div class="shots"><figure class="shot"><img src="img/daily.jpg" alt="Daily Quest: tasks unlock one by one and fill the Weekly Prize bar" style="height:88mm"><figcaption>Daily Quest: tasks unlock one by one and fill the Weekly Prize bar</figcaption></figure><figure class="shot"><img src="img/cloud.jpg" alt="Cloud Rise: a 24-hour event with a 3,000-coin grand prize" style="height:88mm"><figcaption>Cloud Rise: a 24-hour event with a 3,000-coin grand prize</figcaption></figure></div>
+
+<h2>6. Actionable Recommendations &amp; A/B Test Hypotheses</h2>
+<p>If I were on the Color Block Jam product team, these are the 2 concrete hypotheses I would test with telemetry data:</p>
+<div class="hyp">
+<h3>1. Rewarded-video continue for players who can't afford one</h3>
+<ul>
+<li><b>Observation:</b> In the first 100 levels, a failed level never offers "watch an ad to continue." The only options are the 900-coin continue, boosters or real-money packs. Levels pay 40 coins, so a player with fewer than 900 coins has no free way to continue and loses their win streak and event progress. I verified this by spending my coins down to 600: below the 900-coin continue price, the fail screen still offered no ad option.</li>
+<li><b>Hypothesis:</b> Offering one rewarded-video continue per day, only to players with fewer than 900 coins, will bring more players back after a fail and add ad revenue, without hurting coin or IAP sales, because these players can't buy the 900-coin continue anyway.</li>
+</ul>
+<table class="kv"><tr><th>Field</th><th>Detail</th></tr><tr><td>Target players</td><td>Players with fewer than 900 coins at the fail screen</td></tr><tr><td>Primary metric</td><td>Next-day return rate after a failed level</td></tr><tr><td>Secondary metrics</td><td>Rewarded ad views per DAU, win-streak continuation rate</td></tr><tr><td>Guardrails</td><td>IAP conversion (Block Pass, coin packs), ARPDAU, 900-coin continue purchases</td></tr><tr><td>Main risk</td><td>Players learn they can continue for free and stop saving coins or buying packs</td></tr><tr><td>Decision rule</td><td>Ship if next-day return rate rises and IAP conversion and ARPDAU don't drop</td></tr></table>
+</div>
+<div class="hyp">
+<h3>2. Moving the ad task to the end of Daily Quests</h3>
+<ul>
+<li><b>Observation:</b> Daily Quests unlock strictly one by one, and the chain includes a "Watch an ad" task. Because the queue is sequential, players who do not want to watch ads get stuck as soon as that task appears, which blocks their remaining daily tasks and Weekly Prize progress.</li>
+<li><b>Hypothesis:</b> Moving the "Watch an ad" task from 3rd place to the end of the chain will make more players watch it: once they are one step away from filling the Weekly Prize bar, the "I have already come this far" mindset kicks in. Even players who still skip the ad will complete 4 tasks instead of 2, which lengthens their sessions.</li>
+</ul>
+<table class="kv"><tr><th>Field</th><th>Detail</th></tr><tr><td>Target players</td><td>Players who have Daily Quests unlocked</td></tr><tr><td>Primary metric</td><td>Share of Daily Quest players who watch the ad</td></tr><tr><td>Secondary metrics</td><td>Average session length, average Daily Quests completed per player, Weekly Prize claim rate</td></tr><tr><td>Guardrails</td><td>Ad revenue per DAU, D7 retention</td></tr><tr><td>Main risk</td><td>Players who now watch the ad at task 3 may end their session before reaching task 5, so some ad views could be lost</td></tr><tr><td>Decision rule</td><td>Ship if the ad watch rate rises. If it stays flat, ship only if session length rises and ad revenue per DAU doesn't drop</td></tr></table>
+</div>
+</section>
+
+<footer>Salih Barutçu · <a href="mailto:salihbar53@gmail.com">salihbar53@gmail.com</a> · <a href="https://www.linkedin.com/in/salih-barutcu-3a7670304/">LinkedIn</a> · <a href="https://salih-barutcu.itch.io">itch.io</a></footer>
+</main>
+</body>
+</html>

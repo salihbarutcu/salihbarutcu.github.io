@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cookie Cats A/B Test Analysis | Salih Barutçu</title>
+<meta name="description" content="90,189 players. Moving the first gate from Level 30 to 40 cut D7 retention by 0.82 pp (p = 0.0016); the loss sits in Medium/High-engagement players. Decision: keep Gate 30.">
+<meta name="author" content="Salih Barutçu">
+<meta property="og:title" content="Cookie Cats A/B Test Analysis | Salih Barutçu">
+<meta property="og:description" content="90,189 players. Moving the first gate from Level 30 to 40 cut D7 retention by 0.82 pp (p = 0.0016); the loss sits in Medium/High-engagement players. Decision: keep Gate 30.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<a class="back" href="index.html">← Salih Barutçu | Product Portfolio</a><h1>Cookie Cats A/B Test Analysis</h1><div class="props"><span>Focus</span><span><span class="tag blue">Data &amp; Experimentation</span></span><span>Skills</span><span><span class="tag gray">A/B Test Analysis</span><span class="tag gray">Retention Analysis</span><span class="tag gray">Excel</span></span><span>Summary</span><span>90,189 players. Moving the first gate from Level 30 to 40 cut D7 retention by 0.82 pp (p = 0.0016); the loss sits in Medium/High-engagement players. Decision: keep Gate 30.</span></div>
+<section class="case" id="cookie-cats">
+<h2 style="margin-top:0">Cookie Cats A/B Test: Progression Gate Placement Analysis</h2>
+<p class="meta"><b>Dataset:</b> 90,189 Players, Kaggle (Control: Gate 30 vs. Variant: Gate 40) | <b>Focus:</b> Retention &amp; Pacing | <b>Tools:</b> Excel<br>
+Full calculations: <a href="https://drive.google.com/file/d/1G08qfwNVsgco7XmeRdwuKtWUYJDDulUz/view?usp=sharing">View Full Dataset &amp; Statistical Calculations (Excel)</a></p>
+
+<h2>1. Executive Summary &amp; Product Decision</h2>
+<p><b>Objective:</b> Evaluate the change in Day 1 (D1) and Day 7 (D7) retention rates across 90,189 players when moving the first progression gate in Cookie Cats from Gate 30 to Gate 40.</p>
+<p><b>Decision:</b> Keep the gate at Gate 30, as moving it to Gate 40 causes a statistically significant drop of 0.82 pp (-4.31% relative change) in D7 retention (p = 0.0016).</p>
+
+<h2>2. Problem Statement &amp; Hypotheses</h2>
+<p>In puzzle games, progression gates act as pacing breaks and monetization points. Moving the first gate from Level 30 to Level 40 gives new players a longer, uninterrupted onboarding experience, which could either boost player retention or accelerate content burn.</p>
+<p><b>Null Hypothesis:</b> Shifting the first progression gate from Level 30 to Level 40 produces no statistically significant difference in D1 retention, D7 retention, or game rounds played.</p>
+<p><b>Alternative Hypothesis:</b> Shifting the first progression gate from Level 30 to Level 40 produces a statistically significant change in D1 retention, D7 retention, or game rounds played.</p>
+
+<h2>3. Sample Balance, Skewness &amp; Outlier Methodology</h2>
+<p>Players were randomly split into "Gate 30" (44,700 players; 49.56%) and "Gate 40" (45,489 players; 50.44%) groups. An Interquartile Range (IQR) analysis identified approximately 11% outliers in both groups (5,062 in Gate 30; 5,115 in Gate 40), with one account exceeding 49,000 game rounds played. Heavy right-skewness pushed the average rounds played above 51, while median values remained at 16–17.</p>
+<div class="figs">
+<figure><img class="chart" src="img/fig1.png" alt="Bar chart: median rounds 17 (Gate 30) vs 16 (Gate 40); average rounds 52.46 vs 51.30"><figcaption><b>Chart 1 - Mean vs. Median Game Rounds:</b> Outliers inflate average (52.46 vs. 51.30), while medians remain stable at 17 vs. 16 rounds.</figcaption></figure>
+<figure><img class="chart" src="img/fig2.png" alt="Bar chart: D1 retention 44.82% vs 44.23%; D7 retention 19.02% vs 18.20% (Gate 30 vs Gate 40)"><figcaption><b>Chart 2 - Overall D1 &amp; D7 Retention:</b> D1 remains flat (44.82% vs. 44.23%), but D7 drops significantly from 19.02% to 18.20% under Gate 40.</figcaption></figure>
+</div>
+
+<h2>4. Core A/B Test Results &amp; Statistical Validation</h2>
+<table class=""><tr><th>Metric</th><th>Gate 30 (Control)</th><th>Gate 40 (Variant)</th><th>Diff / Lift</th><th>Chi-square <span style="white-space:nowrap">p-value</span></th><th>Significance (α = 0.05)</th></tr><tr><td><b>Sample Size</b></td><td>44,700 (49.56%)</td><td>45,489 (50.44%)</td><td>+789 players</td><td>-</td><td>Balanced</td></tr><tr><td><b>D1 Retention</b></td><td>44.82% (20,034)</td><td>44.23% (20,119)</td><td>-0.59 pp (-1.32%)</td><td>0.0744</td><td>Not Significant</td></tr><tr><td><b>D7 Retention</b></td><td>19.02% (8,502)</td><td>18.20% (8,279)</td><td>-0.82 pp (-4.31%)</td><td>0.0016</td><td><b>Significant Drop</b></td></tr></table>
+<p><b>Takeaway:</b> Most players play 25 or fewer rounds on Day 1 and do not reach Level 30 within their first 24 hours, which explains why D1 retention remains unaffected (p = 0.0744). By Day 7, players likely reach the Level 30–40 range, and at this stage, moving the gate from Level 30 to Level 40 harms retention (p = 0.0016).</p>
+
+<h2>5. Behavioral Cohort Segmentation</h2>
+<p>To identify which player groups drove the D7 retention drop, players were segmented into engagement tiers based on total game rounds played. Because total rounds is itself an outcome of the experiment, segment-level D7 differences should be read as directional.</p>
+<table class="small"><tr><th>Engagement Tier</th><th>Rounds Played</th><th>Gate 30 Users</th><th>Gate 40 Users</th><th>Gate 30 D1</th><th>Gate 40 D1</th><th>Gate 30 D7</th><th>Gate 40 D7</th></tr><tr><td>Very Low</td><td>0–10 rounds</td><td>17,673</td><td>18,316</td><td>11%</td><td>11%</td><td>2%</td><td>2%</td></tr><tr><td>Low</td><td>11–25 rounds</td><td>9,012</td><td>9,232</td><td>43%</td><td>42%</td><td>8%</td><td>7%</td></tr><tr><td>Medium</td><td>26–50 rounds</td><td>6,879</td><td>6,265</td><td>66%</td><td>67%</td><td>18%</td><td>16%</td></tr><tr><td>High</td><td>51–100 rounds</td><td>5,041</td><td>5,386</td><td>81%</td><td>80%</td><td>38%</td><td>33%</td></tr><tr><td>Very High</td><td>101–200 rounds</td><td>3,490</td><td>3,672</td><td>88%</td><td>87%</td><td>61%</td><td>61%</td></tr><tr><td>Extreme</td><td>200+ rounds</td><td>2,605</td><td>2,618</td><td>94%</td><td>93%</td><td>85%</td><td>85%</td></tr></table>
+<div class="figs">
+<figure><img class="chart" src="img/fig3.png" alt="Bar chart: player volume by engagement tier for Gate 30 and Gate 40"><figcaption><b>Chart 3 - Player Volume by Engagement Tier:</b> 60% of installs churn at ≤25 rounds before reaching either gate; sample distribution remains balanced across variants.</figcaption></figure>
+<figure><img class="chart" src="img/fig4.png" alt="Line chart: D1 and D7 retention by engagement tier for Gate 30 and Gate 40"><figcaption><b>Chart 4 - Retention Curve by Segment:</b> D7 loss concentrates in Medium (18% vs. 16%) and High (38% vs. 33%) tiers where players hit the Level 30–40 window.</figcaption></figure>
+</div>
+
+<h2>6. Game Design Interpretation &amp; Product Roadmap</h2>
+<p><b>Why Gate 30 Performed Better:</b> Continuous play gradually diminishes enjoyment due to hedonic adaptation (a hypothesis not tested in this analysis). Introducing a forced break at Level 30 interrupts player fatigue while excitement is still high, strengthening motivation to return in subsequent days. Moving the gate to Level 40 causes players to burn through their initial excitement during longer early sessions, which increases D7 churn among mid-to-high engagement cohorts.</p>
+<p><b>Next Test 1 - Early Funnel Onboarding (Rounds 1–25):</b> Because 60% of players churn in Very Low and Low tiers before Level 30, prioritize early level pacing and tutorial clarity to lift D1 conversion.</p>
+<p><b>Next Test 2 - Gate Pacing Lower Bound (Gate 20 vs. Gate 30):</b> Since Gate 30 outperformed Gate 40, test moving the first forced break earlier to Level 20 to evaluate whether an earlier pause captures at-risk players before fatigue sets in, or triggers premature churn due to insufficient core-loop attachment.</p>
+<p><b>Next Test 3 - Gate Milestone Rewards (Level 30+):</b> Transform gates from passive waiting points into high-value progression milestones, and provide a power-up upon passing through a gate; test whether this positive anticipation increases post-gate session returns and D7 retention.</p>
+
+<h2>7. Limitations</h2>
+<ul>
+<li><b>No revenue data.</b> The gate is also a monetization point, so this analysis can't show whether Gate 40 earns more. With revenue data, I would compare purchase rate at the gate and ARPU, then weigh them against the 0.82 pp D7 loss.</li>
+<li><b>Tier results are directional.</b> Engagement tiers are built from total rounds played, which the test itself affects.</li>
+<li><b>Only D1 and D7.</b> Retention is only recorded for these two days, so the effect after the first week can't be measured.</li>
+<li><b>Public dataset.</b> I analyzed existing results; I didn't design or run the test.</li>
+</ul>
+</section>
+
+<footer>Salih Barutçu · <a href="mailto:salihbar53@gmail.com">salihbar53@gmail.com</a> · <a href="https://www.linkedin.com/in/salih-barutcu-3a7670304/">LinkedIn</a> · <a href="https://salih-barutcu.itch.io">itch.io</a></footer>
+</main>
+</body>
+</html>
